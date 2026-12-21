@@ -1,0 +1,83 @@
+#setup-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 24px 0;
+}
+
+#setup-content {
+  width: 100%;
+  max-width: 1120px;
+}
+
+.racers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.setup-steps {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.setup-plan {
+  margin-bottom: 16px;
+}
+
+.setup-plan:empty {
+  display: none;
+}
+
+.setup-car-option-icon {
+  padding-inline-end: 8px;
+}
+
+.setup-heats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.setup-heat-card {
+  position: relative;
+}
+
+.setup-heat-remove {
+  position: absolute !important;
+  top: 6px;
+  right: 6px;
+}
+
+.setup-lane-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.setup-lane-row:last-of-type {
+  padding-bottom: 0;
+}
+
+.setup-lane-select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sticky footer keeps Back / Next reachable on long steps */
+.setup-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  margin: 24px -24px 0;
+  padding: 12px 24px;
+  background: rgba(243, 244, 246, 0.92);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border);
+  z-index: 2;
+}

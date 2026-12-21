@@ -1,0 +1,14 @@
+{
+  "name": "pinewood-derby-tourney",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix client install && dotnet tool restore --tool-manifest server/dotnet-tools.json && dotnet restore server/Derby.slnx",
+    "dev": "concurrently -k -n api,web -c blue,green \"dotnet watch --project server/Derby.Api --no-hot-reload --non-interactive\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build -- --outDir ../server/Derby.Api/wwwroot --emptyOutDir",
+    "start": "npm run build && dotnet run --project server/Derby.Api -c Release",
+    "test": "dotnet test server/Derby.slnx"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

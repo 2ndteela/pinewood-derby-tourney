@@ -1,0 +1,44 @@
+.car-card {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.racers .car-card {
+  margin-bottom: 0;
+}
+
+.car-card-remove {
+  position: absolute !important;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  color: var(--text-muted) !important;
+}
+
+.car-card-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 112px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, transparent 72%, rgba(17, 24, 39, 0.06) 72%),
+    var(--surface-muted);
+}
+
+.car-card-row {
+  margin-bottom: 8px;
+}
+
+.car-card-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Keeps light colors (White, Light Pink) visible against the backdrop */
+.car-card-preview svg {
+  filter: drop-shadow(0 0 1px rgba(17, 24, 39, 0.45));
+}

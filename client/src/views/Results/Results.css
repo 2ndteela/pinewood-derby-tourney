@@ -1,0 +1,110 @@
+.results-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  width: 100%;
+}
+
+.podium-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.podium-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.car-on-podium {
+  margin-bottom: -20px;
+  z-index: 10;
+}
+
+.podium-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  width: 200px;
+  border-radius: 8px 8px 0 0;
+  padding: 12px 1rem 1rem 1rem;
+}
+
+.podium-nickname {
+  margin: 0;
+}
+
+.car-with-number {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-number-badge {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid lightgray;
+}
+
+.table-container {
+  width: 100%;
+  max-width: 1024px;
+}
+.table-container .ant-table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.place-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.place-badge-1 {
+  background: linear-gradient(135deg, #FDE68A, #F59E0B);
+  color: #78350F;
+}
+
+.place-badge-2 {
+  background: linear-gradient(135deg, #F3F4F6, #9CA3AF);
+  color: #1F2937;
+}
+
+.place-badge-3 {
+  background: linear-gradient(135deg, #FED7AA, #C2410C);
+  color: #FFFFFF;
+}
+
+.results-row-exhibition > td {
+  background: #FAFAFB;
+}
+
+.results-row-exhibition .place-badge {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-muted);
+}

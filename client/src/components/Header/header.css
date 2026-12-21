@@ -1,0 +1,76 @@
+.app-header {
+  position: relative;
+  height: var(--header-height);
+  flex-shrink: 0;
+  background-color: var(--ink);
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Checkered-flag strip along the bottom edge */
+.app-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: repeating-conic-gradient(#FFFFFF 0 25%, var(--ink) 0 50%) 0 0 / 6px 6px;
+  opacity: 0.85;
+}
+
+.app-header-brand {
+  text-decoration: none !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+}
+
+.app-header-brand:hover {
+  color: #FFFFFF;
+}
+
+.app-header-title {
+  margin: 0 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.app-header-button {
+  color: #FFFFFF !important;
+}
+
+.app-header-button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.edit-result-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.edit-result-car-number {
+  border: 1px solid lightgray;
+  height: 36px;
+  width: 36px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.edit-result-car-icon {
+  flex-shrink: 0;
+}
+
+.edit-result-select {
+  flex: 1;
+}

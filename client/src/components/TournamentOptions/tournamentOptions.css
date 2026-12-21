@@ -1,0 +1,35 @@
+.tournament-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tournament-description {
+  color: var(--text-muted) !important;
+}
+
+.tournament-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.tournament-field .ant-slider {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: 8px;
+}
+
+.tournament-field-label {
+  font-size: 13px;
+}
+
+.tournament-field-hint {
+  font-size: 13px;
+}

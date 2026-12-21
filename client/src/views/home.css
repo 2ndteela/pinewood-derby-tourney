@@ -1,0 +1,54 @@
+.home-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(22, 119, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(17, 24, 39, 0.05), transparent 45%);
+}
+
+.home-card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: 40px 32px 32px;
+}
+
+.home-flag {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.home-title {
+  margin: 0 0 4px !important;
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+.home-subtitle {
+  color: var(--text-muted) !important;
+  margin-bottom: 28px;
+}
+
+.home-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.home-previous {
+  color: var(--text-muted) !important;
+  font-size: 13px;
+}

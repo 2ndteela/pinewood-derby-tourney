@@ -1,0 +1,25 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.user
+
+# Node / client
+node_modules/
+client/dist/
+*.log
+*.local
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Race data: never commit (names of kids)
+*.db
+*.db-wal
+*.db-shm
+server/Derby.Api/wwwroot/
+exports/

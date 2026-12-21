@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Derby.Api/Derby.Api.csproj" />
+  <Project Path="Derby.Engine.Tests/Derby.Engine.Tests.csproj" />
+  <Project Path="Derby.Engine/Derby.Engine.csproj" />
+</Solution>
