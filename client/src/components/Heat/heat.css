@@ -1,93 +1,13 @@
-.heat-root {
-  width: 100%;
-}
-
-.heat-main-container {
+.heat-lane-edit-row {
   display: flex;
-  width: 100%;
+  align-items: center;
   justify-content: space-between;
-}
-
-.heat-car-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.heat-lane-text {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  background-color: var(--ink);
-  color: #FFFFFF;
-  border-radius: 6px;
-  padding: 16px 4px;
-  margin: 6px 0 16px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.heat-car-number {
-  height: 36px;
-  width: 36px;
-  border-radius: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: bold;
-}
-
-.heat-car-number-dark {
-  color: #fff;
-}
-
-.heat-car-number-light {
-  color: #000;
-}
-
-
-.heat-main-actions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding-top: 16px;
-}
-
-.heat-action-spacing {
-  padding-inline-end: 8px;
-}
-
-.heat-open-lane {
-  height: 72px;
-  width: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed #D1D5DB;
-  border-radius: 8px;
-  color: var(--text-muted);
-  font-size: 12px;
-  margin-bottom: -8px;
-}
-
-.heat-nickname {
-  max-width: 12ch;
-  font-weight: 600;
-  font-size: 13px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-height: 22px;
-  min-width: 4px;
-}
-
-.heat-lane-row {
-  display: flex;
-  flex-direction: column;
+  gap: 12px;
   padding-bottom: 8px;
 }
 
 .heat-lane-select {
-  width: 150px;
+  width: 200px;
 }
 
 .heat-car-option-icon {

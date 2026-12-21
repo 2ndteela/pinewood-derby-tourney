@@ -24,38 +24,6 @@ export const CAR_COLORS = [
   { label: 'White', value: '#EEEEEE' },
 ]
 
-export const colorClassByHex = {
-  '#ffcccc': 'heat-car-number-color-ffcccc',
-  '#ff0000': 'heat-car-number-color-ff0000',
-  '#660000': 'heat-car-number-color-660000',
-  '#ffcc99': 'heat-car-number-color-ffcc99',
-  '#ff6600': 'heat-car-number-color-ff6600',
-  '#993300': 'heat-car-number-color-993300',
-  '#e6d4b8': 'heat-car-number-color-e6d4b8',
-  '#ffd700': 'heat-car-number-color-ffd700',
-  '#b8860b': 'heat-car-number-color-b8860b',
-  '#99ff99': 'heat-car-number-color-99ff99',
-  '#00ff00': 'heat-car-number-color-00ff00',
-  '#004400': 'heat-car-number-color-004400',
-  '#99ddff': 'heat-car-number-color-99ddff',
-  '#0080ff': 'heat-car-number-color-0080ff',
-  '#003399': 'heat-car-number-color-003399',
-  '#e6ccff': 'heat-car-number-color-e6ccff',
-  '#9900ff': 'heat-car-number-color-9900ff',
-  '#4b0082': 'heat-car-number-color-4b0082',
-  '#ffb3e6': 'heat-car-number-color-ffb3e6',
-  '#ff00aa': 'heat-car-number-color-ff00aa',
-  '#990066': 'heat-car-number-color-990066',
-  '#000000': 'heat-car-number-color-000000',
-  '#eeeeee': 'heat-car-number-color-eeeeee',
-  black: 'heat-car-number-color-000000'
-}
-
-export const getColor = (string) => {
-  const check = CAR_COLORS.find((color) => color.label.toLowerCase() === string.toLowerCase())
-  return check || '#FFF'
-}
-
 export function isDarkColor(color) {
   if (!color || typeof color !== 'string') {
     return false
@@ -78,4 +46,11 @@ export function isDarkColor(color) {
   const luminance = (0.299 * r) + (0.587 * g) + (0.114 * b)
 
   return luminance < 128
+}
+// Cars can hold a palette label ('Black') or a hex; always hand CSS a hex.
+export function resolveColor(color) {
+  if (!color || typeof color !== 'string') return null
+  const normalized = color.trim().toLowerCase()
+  const matched = CAR_COLORS.find((c) => c.label.toLowerCase() === normalized || c.value.toLowerCase() === normalized)
+  return matched?.value || color
 }

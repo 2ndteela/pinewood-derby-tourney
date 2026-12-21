@@ -34,7 +34,7 @@
 }
 
 .bracket-stage {
-  height: 45vh;
+  min-height: 45vh;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -58,9 +58,9 @@
   box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12), var(--shadow-md) !important;
 }
 
-.current-heat-spacer {
-  height: 60px;
-  width: 100%;
+.bracket-heat-note {
+  display: block;
+  padding-top: 12px;
 }
 
 .bracket-upcoming {
@@ -97,11 +97,7 @@
 .upcoming-heat-card {
   flex-shrink: 0;
   align-self: flex-start;
-}
-
-.upcoming-heat-card-content {
-  width: 400px;
-  min-height: 160px;
+  width: 300px;
 }
 
 .raw-results-container {
