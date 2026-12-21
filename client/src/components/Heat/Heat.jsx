@@ -7,6 +7,7 @@ import BracketContext from '../../views/Bracket/BracketContext.js'
 import HeatLanes from '../HeatLanes/HeatLanes.jsx'
 import RankEntry from '../HeatLanes/RankEntry.jsx'
 import { placeToPoints } from '../../utilities/places.js'
+import { resolveColor } from '../../utilities/colors.js'
 
 const { Text } = Typography
 
@@ -24,7 +25,7 @@ function LaneEditor({ carIndices, heatIndex }) {
             value={carIndices[laneIdx] ?? undefined}
             onChange={(carId) => setCarInLane(heatIndex, laneIdx, carId ?? null)}
             options={cars.map((c, idx) => ({
-              label: <><span className='heat-car-option-icon'><LuCar size={16} color={c.color} /></span>{`${c.number}${c.nickName ? ` ${c.nickName}` : ''}`}</>,
+              label: <><span className='heat-car-option-icon'><LuCar size={16} color={resolveColor(c.color) || undefined} /></span>{`${c.number}${c.nickName ? ` ${c.nickName}` : ''}`}</>,
               value: idx,
             }))}
           />
