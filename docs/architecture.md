@@ -14,7 +14,7 @@ erDiagram
     Events {
         ID id PK
         String name
-        Long date "milliseconds"
+        String date "YYYY-MM-DD"
         String format "enum: Format"
         String formatOptions "JSON"
         Int rngSeed
@@ -59,7 +59,7 @@ erDiagram
 | --------------- | ------ | ------------------------------------------------------------ |
 | `id`            | ID     | Primary key                                                  |
 | `name`          | String |                                                              |
-| `date`          | Long   | Milliseconds                                                 |
+| `date`          | String | Calendar day of the race, `YYYY-MM-DD` (EF `DateOnly`, stored as `TEXT`); no time zone |
 | `format`        | String | [`Format`](#format) enum                                     |
 | `formatOptions` | String | JSON, shape depends on `format`; see [Format options](#format-options) |
 | `rngSeed`       | Int    | Seeds every random draw so the event can be replayed exactly |

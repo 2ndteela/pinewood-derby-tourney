@@ -81,3 +81,15 @@
   border-top: 1px solid var(--border);
   z-index: 2;
 }
+
+.tournament-options.event-details {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+}
+
+.tournament-options.event-details .tournament-field:first-child {
+  flex: 0 1 520px;
+  align-items: stretch;
+}

@@ -12,6 +12,7 @@ export function BracketProvider({ children }) {
     setInitialized,
     start,
     setTournament,
+    setEvent,
     submitCurrentHeat,
     addCar,
     removeCar,
@@ -38,6 +39,8 @@ export function BracketProvider({ children }) {
   const tournament = useMemo(() => normalizeTournament(state.tournament), [state.tournament])
 
   const value = useMemo(() => ({
+    event: state.event,
+    setEvent,
     currentHeatIndex: state.currentHeatIndex,
     heats: state.heats,
     cars: state.cars,
@@ -57,7 +60,7 @@ export function BracketProvider({ children }) {
     addEmptyHeat,
     removeHeat,
   }), [
-    state.currentHeatIndex, state.heats, state.cars, state.trackCount, state.timestamp, tournament,
+    state.event, setEvent, state.currentHeatIndex, state.heats, state.cars, state.trackCount, state.timestamp, tournament,
     start, resetBracket, setTournament, submitCurrentHeat, addCar, removeCar, editCar,
     editHeatResults, setTrackCount, setCarInLane, addEmptyHeat, removeHeat,
   ])

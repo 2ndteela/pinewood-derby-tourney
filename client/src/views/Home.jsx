@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { readFromLocalStorage } from '../utilities/localStorage'
 import BracketContext from './Bracket/BracketContext'
 import { TOURNAMENT_LABELS, normalizeTournament } from '../tournament'
+import { formatEventDate } from '../utilities/dates'
 
 const { Title, Text } = Typography
 
@@ -25,8 +26,10 @@ function Home() {
   const previousBracketInfo = useMemo(() => {
     if (!saved) return null
     const type = TOURNAMENT_LABELS[normalizeTournament(saved.tournament).type]
-    const started = saved.timestamp ? `started ${new Date(saved.timestamp).toISOString().slice(0, 10)}` : 'not started'
-    return `${type} · ${saved.cars?.length || 0} cars · ${started}`
+    const name = saved.event?.name?.trim()
+    const date = saved.event?.date ? formatEventDate(saved.event.date) : null
+    const status = saved.timestamp ? 'in progress' : 'not started'
+    return [name, date, type, `${saved.cars?.length || 0} cars`, status].filter(Boolean).join(' · ')
   }, [saved])
 
   return (

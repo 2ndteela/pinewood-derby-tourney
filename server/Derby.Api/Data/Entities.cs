@@ -11,8 +11,8 @@ public class Event
     public int Id { get; set; }
     public required string Name { get; set; }
 
-    /// <summary>Unix milliseconds.</summary>
-    public long Date { get; set; }
+    /// <summary>Calendar day of the race; stored as TEXT yyyy-MM-dd.</summary>
+    public DateOnly Date { get; set; }
 
     public Format Format { get; set; } = Format.Custom;
 
