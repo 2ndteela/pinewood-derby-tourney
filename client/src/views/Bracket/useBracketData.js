@@ -33,7 +33,7 @@ const defaultCars = Array.from({ length: 12 }).map((_, idx) => ({
   nickName: '',
   id: idx,
   number: idx + 1,
-  color: 'Black',
+  color: '#000000',
   division: 'competitor',
 }))
 
@@ -122,7 +122,7 @@ function bracketReducer(state, action) {
         id: state.highestId,
         nickName: '',
         number: state.highestId + 1,
-        color: 'black',
+        color: '#000000',
         division: 'competitor',
         ...(action.payload || {}),
       }
