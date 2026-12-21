@@ -1,0 +1,208 @@
+/* Sizes: every dimension derives from these, so the TV view only changes the variables. */
+.heat-lanes {
+  --hl-row-height: 40px;
+  --hl-gap: 6px;
+  --hl-font: 14px;
+  --hl-chip: 26px;
+  --hl-chip-font: 12px;
+  --hl-lane-width: 24px;
+  --hl-pill-width: 44px;
+  --hl-stripe: 4px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hl-gap);
+  font-size: var(--hl-font);
+}
+
+.heat-lanes-stage {
+  --hl-row-height: 56px;
+  --hl-gap: 8px;
+  --hl-font: 17px;
+  --hl-chip: 36px;
+  --hl-chip-font: 15px;
+  --hl-lane-width: 32px;
+  --hl-pill-width: 56px;
+  --hl-stripe: 6px;
+}
+
+.heat-lanes-display {
+  --hl-row-height: 96px;
+  --hl-gap: 14px;
+  --hl-font: 34px;
+  --hl-chip: 64px;
+  --hl-chip-font: 28px;
+  --hl-lane-width: 56px;
+  --hl-pill-width: 104px;
+  --hl-stripe: 10px;
+}
+
+.heat-lane-row {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hl-row-height);
+  display: grid;
+  grid-template-columns: var(--hl-lane-width) 1fr var(--hl-pill-width);
+  align-items: center;
+  gap: 0.6em;
+  padding: 0 0.6em 0 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: var(--hl-stripe) solid var(--car-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background-color 120ms, border-color 120ms, box-shadow 120ms;
+}
+
+.heat-lane-number {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-lane-car {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+}
+
+.heat-lane-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Open lane */
+.heat-lane-open .heat-lane-row {
+  background: transparent;
+  border-style: dashed;
+  border-left-width: 1px;
+}
+
+.heat-lane-open .heat-lane-number {
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+.heat-lane-open-text {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+/* Winner and highlight */
+.heat-lane-winner .heat-lane-row {
+  background: #FFFBEA;
+  border-color: #F5D565;
+  border-left-color: var(--car-color);
+}
+
+.heat-lane-highlight .heat-lane-row {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Result entry */
+.heat-lanes-interactive .heat-lane:not(.heat-lane-open) .heat-lane-row {
+  cursor: pointer;
+}
+
+.heat-lanes-interactive .heat-lane:not(.heat-lane-open):not(.heat-lane-placed) .heat-lane-row:hover {
+  background: #F0F6FF;
+}
+
+.heat-lanes-interactive .heat-lane-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Car: side-view race car in the car's color */
+.car-chip {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--hl-chip, 28px) * 2.6);
+  height: var(--hl-chip, 28px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-chip-icon {
+  /* the glyph sits in a square viewBox; size by width and let the empty top and bottom overflow */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  color: var(--car-color);
+  /* outline so white and pale cars stay visible */
+  filter: drop-shadow(0 0 0.5px rgba(17, 24, 39, 0.55));
+}
+
+/* Place pill */
+.place-pill {
+  justify-self: end;
+  min-width: 100%;
+  text-align: center;
+  padding: 0.15em 0;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.place-pill-empty {
+  height: 1.4em;
+  border: 1px dashed var(--border);
+}
+
+.place-pill-1 {
+  background: #F5C518;
+  color: #3D2E00;
+}
+
+.place-pill-2 {
+  background: #D5D9E0;
+  color: #1F2937;
+}
+
+.place-pill-3 {
+  background: #E2A06B;
+  color: #3B1F08;
+}
+
+.place-pill-other {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.place-pill-implied {
+  opacity: 0.6;
+}
+
+/* Rank entry footer */
+.rank-entry-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 12px;
+}
+
+.rank-entry-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}

@@ -1,4 +1,4 @@
-import { Card, Layout, Typography, Button, Segmented, Tag } from 'antd'
+import { Layout, Typography, Button, Segmented, Tag } from 'antd'
 import React, { useState, useMemo, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LuTrophy } from 'react-icons/lu'
@@ -50,18 +50,28 @@ export default function Bracket() {
         <Content className='bracket-stage'>
           {nextHeat && <div>
             <Title level={5} className='bracket-section-title'>Current Heat <Tag className='bracket-tag'>On track</Tag></Title>
-            <Card title={title(nextHeat, currentHeatIndex + 2)} className='bracket-heat-card'>
-              <Heat carIndices={nextHeat.cars} />
-              <div className='current-heat-spacer'></div>
-              <Text type='secondary'>Enter results for the last heat to advance.</Text>
-            </Card>
+            <Heat
+              key={`on-track-${currentHeatIndex + 1}`}
+              title={title(nextHeat, currentHeatIndex + 2)}
+              className='bracket-heat-card'
+              size='stage'
+              carIndices={nextHeat.cars}
+              heatIndex={currentHeatIndex + 1}
+              footer={<Text type='secondary' className='bracket-heat-note'>Enter results for the last heat to advance.</Text>}
+            />
           </div>}
           {!finished ? (
             <div>
               <Title level={5} className='bracket-section-title'>Last Heat <Tag color='blue' className='bracket-tag'>Needs results</Tag></Title>
-              <Card title={title(currentHeat, currentHeatIndex + 1)} className='bracket-heat-card bracket-heat-card-active'>
-                <Heat key={currentHeatIndex} carIndices={currentHeat.cars} displayActions />
-              </Card>
+              <Heat
+                key={`results-${currentHeatIndex}`}
+                title={title(currentHeat, currentHeatIndex + 1)}
+                className='bracket-heat-card bracket-heat-card-active'
+                size='stage'
+                carIndices={currentHeat.cars}
+                heatIndex={currentHeatIndex}
+                displayActions
+              />
             </div>
           ) : (
             <div className='bracket-finished'>
@@ -89,11 +99,13 @@ export default function Bracket() {
               <Text type='secondary'>The next round is drawn as soon as every heat in this round has results.</Text>
             )}
             {otherHeats.map((h, idx) => (
-              <Card size='small' key={`upcoming-${currentHeatIndex + 2 + idx}`} title={title(h, currentHeatIndex + 3 + idx)} className='upcoming-heat-card' >
-                <div className='upcoming-heat-card-content' >
-                  <Heat carIndices={h.cars} heatIndex={currentHeatIndex + 2 + idx} />
-                </div>
-              </Card>
+              <Heat
+                key={`upcoming-${currentHeatIndex + 2 + idx}`}
+                title={title(h, currentHeatIndex + 3 + idx)}
+                className='upcoming-heat-card'
+                carIndices={h.cars}
+                heatIndex={currentHeatIndex + 2 + idx}
+              />
             ))}
           </div>) : <div className='raw-results-container' ><Results /></div>}
         </Content>
