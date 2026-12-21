@@ -40,6 +40,31 @@
   letter-spacing: -0.01em;
 }
 
+.app-header-event {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 40%;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.app-header-event-name {
+  min-width: 0;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #FFFFFF !important;
+}
+
+.app-header-event-date {
+  flex-shrink: 0;
+  font-size: 13px !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
 .app-header-button {
   color: #FFFFFF !important;
 }

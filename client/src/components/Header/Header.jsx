@@ -7,6 +7,7 @@ import { PiFlagCheckeredFill } from 'react-icons/pi'
 import { IoSettingsOutline } from 'react-icons/io5'
 import CarCard from '../CarCard/CarCard'
 import BracketContext from '../../views/Bracket/BracketContext';
+import { formatEventDate } from '../../utilities/dates';
 
 function BracketOptions() {
   const navigate = useNavigate()
@@ -80,12 +81,14 @@ const tabItems = [
   }
 ]
 
-const { Title } = Typography
+const { Title, Text } = Typography
 export default function Header() {
 
   const [drawerOpen, setDrawerOpen] = useState(false)
   const location = useLocation()
+  const { event } = useContext(BracketContext)
   const showOptions = location.pathname === '/bracket'
+  const showEvent = location.pathname !== '/' && event?.name?.trim()
 
   return (
     <header className='app-header'>
@@ -93,6 +96,12 @@ export default function Header() {
         <PiFlagCheckeredFill size={26} />
         <Title level={4} className='app-header-title'>Pinewood Derby Manager</Title>
       </Link>
+      {showEvent && (
+        <div className='app-header-event'>
+          <Text className='app-header-event-name' ellipsis>{event.name.trim()}</Text>
+          <Text className='app-header-event-date'>{formatEventDate(event.date)}</Text>
+        </div>
+      )}
       {showOptions && <Button type='text' icon={<IoSettingsOutline />} onClick={() => setDrawerOpen(true)} className='app-header-button'>Options</Button>}
       <Drawer title="Options" open={drawerOpen && showOptions} onClose={() => setDrawerOpen(false)} size='300px'>
         <Tabs defaultActiveKey="1" items={tabItems} />

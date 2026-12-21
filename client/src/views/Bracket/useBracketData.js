@@ -3,6 +3,8 @@ import {
   DEFAULT_TOURNAMENT, TOURNAMENT_TYPES, normalizeTournament, isDynamic,
   generateInitialHeats, generateNextHeats,
 } from '../../tournament'
+import dayjs from 'dayjs'
+import { DATE_FORMAT, todayIso } from '../../utilities/dates'
 
 const ACTIONS = {
   LOAD_BRACKET: 'LOAD_BRACKET',
@@ -10,6 +12,7 @@ const ACTIONS = {
   SET_INITIALIZED: 'SET_INITIALIZED',
   START: 'START',
   SET_TOURNAMENT: 'SET_TOURNAMENT',
+  SET_EVENT: 'SET_EVENT',
   SUBMIT_CURRENT_HEAT: 'SUBMIT_CURRENT_HEAT',
   ADD_CAR: 'ADD_CAR',
   EDIT_CAR: 'EDIT_CAR',
@@ -37,7 +40,13 @@ const defaultCars = Array.from({ length: 12 }).map((_, idx) => ({
   division: 'competitor',
 }))
 
+// Name and calendar day of the race; the date defaults to today.
+function newEvent() {
+  return { name: '', date: todayIso() }
+}
+
 const initialState = {
+  event: newEvent(),
   cars: defaultCars,
   heats: defaultHeats,
   currentHeatIndex: 0,
@@ -49,8 +58,8 @@ const initialState = {
 }
 
 export function serializeBracket(state) {
-  const { cars, heats, currentHeatIndex, timestamp, trackCount, highestId, tournament } = state
-  return { cars, heats, currentHeatIndex, timestamp, trackCount, numberOfTracks: trackCount, highestId, tournament }
+  const { event, cars, heats, currentHeatIndex, timestamp, trackCount, highestId, tournament } = state
+  return { event, cars, heats, currentHeatIndex, timestamp, trackCount, numberOfTracks: trackCount, highestId, tournament }
 }
 
 function emptyHeat(trackCount) {
@@ -77,6 +86,11 @@ function bracketReducer(state, action) {
       const saved = action.payload
       return {
         ...state,
+        event: {
+          name: saved.event?.name || '',
+          // Saves from before events had a date use the day the race started
+          date: saved.event?.date || (saved.timestamp ? dayjs(saved.timestamp).format(DATE_FORMAT) : todayIso()),
+        },
         cars: saved.cars || [],
         heats: saved.heats || [],
         timestamp: saved.timestamp,
@@ -89,13 +103,16 @@ function bracketReducer(state, action) {
     }
 
     case ACTIONS.RESET:
-      return { ...initialState, initialized: true }
+      return { ...initialState, event: newEvent(), initialized: true }
 
     case ACTIONS.SET_INITIALIZED:
       return { ...state, initialized: true }
 
     case ACTIONS.SET_TOURNAMENT:
       return { ...state, tournament: { ...normalizeTournament(state.tournament), ...action.payload } }
+
+    case ACTIONS.SET_EVENT:
+      return { ...state, event: { ...state.event, ...action.payload } }
 
     case ACTIONS.START: {
       const tournament = normalizeTournament(state.tournament)
@@ -199,6 +216,7 @@ export function useBracketData() {
   const setInitialized = useCallback(() => dispatch({ type: ACTIONS.SET_INITIALIZED }), [])
   const start = useCallback(() => dispatch({ type: ACTIONS.START }), [])
   const setTournament = useCallback((patch) => dispatch({ type: ACTIONS.SET_TOURNAMENT, payload: patch }), [])
+  const setEvent = useCallback((patch) => dispatch({ type: ACTIONS.SET_EVENT, payload: patch }), [])
   const submitCurrentHeat = useCallback((results) => dispatch({ type: ACTIONS.SUBMIT_CURRENT_HEAT, payload: results }), [])
   const addCar = useCallback((data = null) => dispatch({ type: ACTIONS.ADD_CAR, payload: data }), [])
   const removeCar = useCallback((carId) => dispatch({ type: ACTIONS.REMOVE_CAR, payload: carId }), [])
@@ -216,6 +234,7 @@ export function useBracketData() {
     setInitialized,
     start,
     setTournament,
+    setEvent,
     submitCurrentHeat,
     addCar,
     removeCar,
